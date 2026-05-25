@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформлення замовлення — Style Market</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- Success overlay -->
+<div id="success-screen" class="success-screen" style="display:none;">
+    <div class="success-box">
+        <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+        <h2>Замовлення оформлено!</h2>
+        <p>Дякуємо за покупку 🎉<br>Ми зв'яжемося з вами найближчим часом.</p>
+        <div class="order-num">Замовлення <span id="order-id">#000000</span></div>
+        <a href="../index.html" class="btn-back">
+            <i class="fa-solid fa-arrow-left"></i> Повернутись до магазину
+        </a>
+    </div>
+</div>
+
+<div class="page">
+
+    <!-- Header -->
+    <header class="header">
+        <a href="../index.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Назад до магазину
+        </a>
+        <div class="logo">
+            <i class="fa-solid fa-shirt"></i> StyleMkt
+        </div>
+        <div class="header-safe">
+            <i class="fa-solid fa-lock"></i> Безпечна оплата
+        </div>
+    </header>
+
+    <!-- Steps -->
+    <div class="steps">
+        <div class="step active" id="step-ind-1">
+            <div class="step-num">1</div>
+            <span>Товар</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-ind-2">
+            <div class="step-num">2</div>
+            <span>Доставка</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-ind-3">
+            <div class="step-num">3</div>
+            <span>Оплата</span>
+        </div>
+    </div>
+
+    <div class="layout">
+
+        <!-- Left: form steps -->
+        <div class="form-side">
+
+            <!-- STEP 1: Product -->
+            <div class="form-section" id="step-1">
+                <h2><i class="fa-solid fa-bag-shopping"></i> Ваш товар</h2>
+                <div id="product-card" class="product-preview">
+                    <img id="product-img" src="" alt="product" onerror="this.src='https://placehold.co/100x100?text=Товар'">
+                    <div class="product-preview-info">
+                        <p class="product-preview-name" id="product-name">Завантаження...</p>
+                        <div class="product-preview-price">
+                            <span class="old" id="product-old">—</span>
+                            <span class="new" id="product-new">—</span>
+                        </div>
+                        <div class="size-select">
+                            <label>Розмір:</label>
+                            <div class="sizes">
+                                <button class="size-btn active" onclick="selectSize(this)">XS</button>
+                                <button class="size-btn" onclick="selectSize(this)">S</button>
+                                <button class="size-btn" onclick="selectSize(this)">M</button>
+                                <button class="size-btn" onclick="selectSize(this)">L</button>
+                                <button class="size-btn" onclick="selectSize(this)">XL</button>
+                            </div>
+                        </div>
+                        <div class="qty-row">
+                            <label>Кількість:</label>
+                            <div class="qty-ctrl">
+                                <button onclick="changeQty(-1)">−</button>
+                                <span id="qty-display">1</span>
+                                <button onclick="changeQty(1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-next" onclick="goStep(2)">
+                    Далі: Доставка <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- STEP 2: Delivery -->
+            <div class="form-section hidden" id="step-2">
+                <h2><i class="fa-solid fa-truck"></i> Доставка</h2>
+
+                <div class="delivery-options">
+                    <label class="delivery-opt">
+                        <input type="radio" name="delivery" value="nova" checked onchange="updateDeliveryCost()">
+                        <div class="delivery-opt-body">
+                            <i class="fa-solid fa-box"></i>
+                            <div>
+                                <strong>Нова Пошта</strong>
+                                <small>1-2 дні · 80 грн</small>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="delivery-opt">
+                        <input type="radio" name="delivery" value="ukr" onchange="updateDeliveryCost()">
+                        <div class="delivery-opt-body">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <strong>Укрпошта</strong>
+                                <small>3-5 днів · 50 грн</small>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="delivery-opt">
+                        <input type="radio" name="delivery" value="pickup" onchange="updateDeliveryCost()">
+                        <div class="delivery-opt-body">
+                            <i class="fa-solid fa-store"></i>
+                            <div>
+                                <strong>Самовивіз</strong>
+                                <small>Сьогодні · Безкоштовно</small>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="field-group" id="address-fields">
+                    <div class="field">
+                        <label>Місто <span class="req">*</span></label>
+                        <input type="text" id="city" placeholder="Наприклад: Київ">
+                    </div>
+                    <div class="field">
+                        <label>Відділення / Адреса <span class="req">*</span></label>
+                        <input type="text" id="address" placeholder="Вул. Хрещатик, 1 або №14">
+                    </div>
+                </div>
+
+                <div class="step-btns">
+                    <button class="btn-back-step" onclick="goStep(1)">
+                        <i class="fa-solid fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="btn-next" onclick="goStep(3)">
+                        Далі: Оплата <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Payment -->
+            <div class="form-section hidden" id="step-3">
+                <h2><i class="fa-solid fa-credit-card"></i> Особисті дані та оплата</h2>
+
+                <div class="field-group">
+                    <div class="field">
+                        <label>Ім'я <span class="req">*</span></label>
+                        <input type="text" id="fname" placeholder="Ваше ім'я">
+                    </div>
+                    <div class="field">
+                        <label>Прізвище <span class="req">*</span></label>
+                        <input type="text" id="lname" placeholder="Ваше прізвище">
+                    </div>
+                    <div class="field">
+                        <label>Телефон <span class="req">*</span></label>
+                        <input type="tel" id="phone" placeholder="+380 XX XXX XX XX">
+                    </div>
+                    <div class="field">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <h3 style="margin:20px 0 12px; font-size:15px;">Спосіб оплати</h3>
+                <div class="pay-options">
+                    <label class="pay-opt active-pay" id="pay-card-lbl">
+                        <input type="radio" name="pay" value="card" checked onchange="selectPay('card')">
+                        <i class="fa-solid fa-credit-card"></i> Картка онлайн
+                    </label>
+                    <label class="pay-opt" id="pay-cod-lbl">
+                        <input type="radio" name="pay" value="cod" onchange="selectPay('cod')">
+                        <i class="fa-solid fa-money-bill-wave"></i> Готівка при отриманні
+                    </label>
+                    <label class="pay-opt" id="pay-mono-lbl">
+                        <input type="radio" name="pay" value="mono" onchange="selectPay('mono')">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Monobank / Pay
+                    </label>
+                </div>
+
+                <!-- Card fields -->
+                <div id="card-fields" class="card-fields">
+                    <div class="field">
+                        <label>Номер картки</label>
+                        <div class="card-input-wrap">
+                            <i class="fa-regular fa-credit-card"></i>
+                            <input type="text" id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCard(this)">
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label>Термін дії</label>
+                            <input type="text" placeholder="MM/RR" maxlength="5" oninput="formatExpiry(this)">
+                        </div>
+                        <div class="field">
+                            <label>CVV</label>
+                            <input type="password" placeholder="•••" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-btns">
+                    <button class="btn-back-step" onclick="goStep(2)">
+                        <i class="fa-solid fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="btn-order" onclick="submitOrder()">
+                        <i class="fa-solid fa-check"></i> Підтвердити замовлення
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right: order summary -->
+        <aside class="summary">
+            <h3><i class="fa-solid fa-receipt"></i> Ваше замовлення</h3>
+            <div class="summary-item">
+                <span id="sum-name">—</span>
+                <span id="sum-price">0 грн</span>
+            </div>
+            <div class="summary-item muted">
+                <span>Кількість</span>
+                <span id="sum-qty">× 1</span>
+            </div>
+            <div class="summary-item muted" id="sum-delivery-row">
+                <span>Доставка</span>
+                <span id="sum-delivery">80 грн</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item total">
+                <span>Разом</span>
+                <span id="sum-total">0 грн</span>
+            </div>
+            <div class="summary-guarantee">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Гарантія повернення 14 днів</span>
+            </div>
+            <div class="summary-guarantee">
+                <i class="fa-solid fa-lock"></i>
+                <span>Захищена оплата</span>
+            </div>
+        </aside>
+
+    </div>
+</div>
+
+<script src="buy.js"></script>
+</body>
+</html>

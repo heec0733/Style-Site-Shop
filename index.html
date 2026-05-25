@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Market — Б/У Одяг</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Toast notification -->
+<div id="toast" class="toast"></div>
+
+<!-- Cart sidebar -->
+<div id="cart-overlay" class="cart-overlay" onclick="closeCart()"></div>
+<aside id="cart-panel" class="cart-panel">
+    <div class="cart-header">
+        <h3><i class="fa-solid fa-bag-shopping"></i> Кошик</h3>
+        <button onclick="closeCart()" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="cart-items" class="cart-items">
+        <div class="cart-empty">
+            <i class="fa-regular fa-face-sad-tear" style="font-size:2.5rem; color:#bbb;"></i>
+            <p>Кошик порожній</p>
+        </div>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">Разом: <span id="cart-total">0 грн</span></div>
+        <button class="btn-checkout" onclick="checkout()">Оформити замовлення</button>
+    </div>
+</aside>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-shirt"></i>
+            <span>StyleMkt</span>
+        </div>
+        <nav>
+            <a href="#" class="active"><i class="fa-solid fa-house"></i> Головна</a>
+            <a href="#" onclick="filterByCategory('all'); scrollToOffers()"><i class="fa-solid fa-bolt"></i> Акції</a>
+            <a href="#" onclick="scrollToCategories()"><i class="fa-solid fa-tags"></i> Категорії</a>
+            <a href="#" onclick="openWishlist()"><i class="fa-regular fa-heart"></i> Вподобані <span id="wishlist-count" class="badge">0</span></a>
+            <a href="#"><i class="fa-solid fa-headset"></i> Підтримка</a>
+            <a href="#" onclick="toggleTheme()"><i class="fa-solid fa-moon" id="theme-icon"></i> Тема</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="#"><i class="fa-solid fa-right-to-bracket"></i> Увійти</a>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+        <!-- Top bar -->
+        <div class="top-bar">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search" placeholder="Пошук одягу, техніки...">
+            </div>
+            <select id="filter">
+                <option value="all">Всі категорії</option>
+                <option value="Куртка">Куртки</option>
+                <option value="Футболка">Футболки</option>
+                <option value="Джинси">Джинси</option>
+                <option value="Кросівки">Кросівки</option>
+                <option value="Светр">Светри</option>
+                <option value="Сумка">Сумки</option>
+                <option value="Плаття">Плаття</option>
+                <option value="Техніка">Техніка</option>
+                <option value="Аксесуари">Аксесуари</option>
+            </select>
+            <div class="top-bar-actions">
+                <button class="icon-btn" onclick="openCart()" title="Кошик">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count" class="badge" style="display:none;">0</span>
+                </button>
+                <button class="icon-btn" id="notif-btn" title="Сповіщення" onclick="toggleNotif()">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <div id="notif-dropdown" class="notif-dropdown" style="display:none;">
+                    <p class="notif-title">Сповіщення</p>
+                    <div class="notif-item"><i class="fa-solid fa-tag"></i> Нова акція: -40% на куртки</div>
+                    <div class="notif-item"><i class="fa-solid fa-truck"></i> Ваше замовлення в дорозі</div>
+                    <div class="notif-item"><i class="fa-solid fa-star"></i> Нові надходження iPhone!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banner -->
+        <section class="banner">
+            <div class="banner-text">
+                <span class="banner-badge"><i class="fa-solid fa-fire"></i> Гаряча пропозиція</span>
+                <h1>СТИЛЬНО ТА ДОСТУПНО!</h1>
+                <p>Б/У одяг та техніка за вигідними цінами</p>
+                <button class="btn-primary" onclick="scrollToOffers()">
+                    <i class="fa-solid fa-bolt"></i> ДИВИТИСЬ ТОВАРИ
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ ОДЯГ ============ -->
+        <section id="offers-section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-shirt" style="color:#f0a500;"></i> Одяг</h2>
+                <span class="section-badge"><i class="fa-solid fa-clock"></i> 24 товари</span>
+            </div>
+            <div class="cards" id="cards-container">
+
+                <!-- 1 -->
+                <div class="card" data-name="Куртка" data-price="750" data-cat="Куртка">
+                    <div class="card-badge sale">-38%</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=300&h=220&fit=crop" alt="Куртка H&M">
+                    <div class="card-info">
+                        <p class="card-name">Куртка H&M</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(18)</span></div>
+                        <div class="prices"><span class="old">1200 грн</span><span class="new">750 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Куртка H&M',750,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="card" data-name="Куртка" data-price="920" data-cat="Куртка">
+                    <div class="card-badge hot"><i class="fa-solid fa-fire"></i> Хіт</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&h=220&fit=crop" alt="Пуховик Nike">
+                    <div class="card-info">
+                        <p class="card-name">Пуховик Nike</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(34)</span></div>
+                        <div class="prices"><span class="old">1800 грн</span><span class="new">920 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Пуховик Nike',920,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="card" data-name="Джинси" data-price="480" data-cat="Джинси">
+                    <div class="card-badge sale">-47%</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=300&h=220&fit=crop" alt="Джинси Levi's">
+                    <div class="card-info">
+                        <p class="card-name">Джинси Levi's</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><span>(52)</span></div>
+                        <div class="prices"><span class="old">900 грн</span><span class="new">480 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Джинси Levi\'s',480,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="card" data-name="Футболка" data-price="180" data-cat="Футболка">
+                    <div class="card-badge new-badge">Нове</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=220&fit=crop" alt="Футболка Adidas">
+                    <div class="card-info">
+                        <p class="card-name">Футболка Adidas</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(9)</span></div>
+                        <div class="prices"><span class="old">350 грн</span><span class="new">180 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Футболка Adidas',180,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="card" data-name="Кросівки" data-price="650" data-cat="Кросівки">
+                    <div class="card-badge hot"><i class="fa-solid fa-fire"></i> Хіт</div>
+                    <button class="like-btn liked" onclick="toggleLike(this,event)"><i class="fa-solid fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=220&fit=crop" alt="Кросівки Nike Air">
+                    <div class="card-info">
+                        <p class="card-name">Nike Air Max</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(67)</span></div>
+                        <div class="prices"><span class="old">1400 грн</span><span class="new">650 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Nike Air Max',650,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div class="card" data-name="Светр" data-price="290" data-cat="Светр">
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=300&h=220&fit=crop" alt="Светр Zara">
+                    <div class="card-info">
+                        <p class="card-name">Светр Zara</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(21)</span></div>
+                        <div class="prices"><span class="old">550 грн</span><span class="new">290 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Светр Zara',290,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div class="card" data-name="Плаття" data-price="420" data-cat="Плаття">
+                    <div class="card-badge sale">-30%</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&h=220&fit=crop" alt="Плаття літнє">
+                    <div class="card-info">
+                        <p class="card-name">Плаття літнє</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(14)</span></div>
+                        <div class="prices"><span class="old">600 грн</span><span class="new">420 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Плаття літнє',420,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div class="card" data-name="Кросівки" data-price="550" data-cat="Кросівки">
+                    <div class="card-badge new-badge">Нове</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=300&h=220&fit=crop" alt="Adidas Stan Smith">
+                    <div class="card-info">
+                        <p class="card-name">Adidas Stan Smith</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><span>(39)</span></div>
+                        <div class="prices"><span class="old">1100 грн</span><span class="new">550 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Adidas Stan Smith',550,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- 9 -->
+                <div class="card" data-name="Сумка" data-price="380" data-cat="Сумка">
+                    <div class="card-badge sale">-45%</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=300&h=220&fit=crop" alt="Сумка шкіряна">
+                    <div class="card-info">
+                        <p class="card-name">Сумка шкіряна</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(7)</span></div>
+                        <div class="prices"><span class="old">690 грн</span><span class="new">380 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Сумка шкіряна',380,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- 10 -->
+                <div class="card" data-name="Джинси" data-price="350" data-cat="Джинси">
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1604176354204-9268737828e4?w=300&h=220&fit=crop" alt="Шорти джинсові">
+                    <div class="card-info">
+                        <p class="card-name">Шорти джинсові</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><span>(4)</span></div>
+                        <div class="prices"><span class="old">500 грн</span><span class="new">350 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Шорти джинсові',350,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- 11 -->
+                <div class="card" data-name="Куртка" data-price="1100" data-cat="Куртка">
+                    <div class="card-badge hot"><i class="fa-solid fa-fire"></i> Хіт</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300&h=220&fit=crop" alt="Бомбер Tommy">
+                    <div class="card-info">
+                        <p class="card-name">Бомбер Tommy</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(29)</span></div>
+                        <div class="prices"><span class="old">2200 грн</span><span class="new">1100 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Бомбер Tommy',1100,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- 12 -->
+                <div class="card" data-name="Футболка" data-price="150" data-cat="Футболка">
+                    <div class="card-badge sale">-57%</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=300&h=220&fit=crop" alt="Поло Ralph Lauren">
+                    <div class="card-info">
+                        <p class="card-name">Поло Ralph Lauren</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(11)</span></div>
+                        <div class="prices"><span class="old">350 грн</span><span class="new">150 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Поло Ralph Lauren',150,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============ ТЕХНІКА ============ -->
+        <section id="tech-section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-mobile-screen-button" style="color:#3498db;"></i> Техніка</h2>
+                <span class="section-badge" style="background:#dbeafe; color:#1e40af;"><i class="fa-solid fa-shield-halved"></i> Перевірено</span>
+            </div>
+            <div class="cards">
+
+                <!-- T1 -->
+                <div class="card" data-name="Техніка" data-price="4200" data-cat="Техніка">
+                    <div class="card-badge hot"><i class="fa-solid fa-fire"></i> Хіт</div>
+                    <button class="like-btn liked" onclick="toggleLike(this,event)"><i class="fa-solid fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=300&h=220&fit=crop" alt="iPhone 12">
+                    <div class="card-info">
+                        <p class="card-name">iPhone 12 64GB</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(88)</span></div>
+                        <div class="prices"><span class="old">8500 грн</span><span class="new">4200 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('iPhone 12 64GB',4200,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- T2 -->
+                <div class="card" data-name="Техніка" data-price="2800" data-cat="Техніка">
+                    <div class="card-badge sale">-44%</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=300&h=220&fit=crop" alt="Samsung Galaxy A52">
+                    <div class="card-info">
+                        <p class="card-name">Samsung A52</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(43)</span></div>
+                        <div class="prices"><span class="old">5000 грн</span><span class="new">2800 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Samsung A52',2800,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- T3 -->
+                <div class="card" data-name="Техніка" data-price="1500" data-cat="Техніка">
+                    <div class="card-badge new-badge">Нове</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=220&fit=crop" alt="AirPods Pro">
+                    <div class="card-info">
+                        <p class="card-name">AirPods Pro</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(62)</span></div>
+                        <div class="prices"><span class="old">3200 грн</span><span class="new">1500 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('AirPods Pro',1500,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- T4 -->
+                <div class="card" data-name="Техніка" data-price="6500" data-cat="Техніка">
+                    <div class="card-badge hot"><i class="fa-solid fa-fire"></i> Хіт</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=300&h=220&fit=crop" alt="MacBook Air">
+                    <div class="card-info">
+                        <p class="card-name">MacBook Air M1</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><span>(31)</span></div>
+                        <div class="prices"><span class="old">14000 грн</span><span class="new">6500 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('MacBook Air M1',6500,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- T5 -->
+                <div class="card" data-name="Техніка" data-price="980" data-cat="Техніка">
+                    <div class="card-badge sale">-51%</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1548181836-0408a0b33e40?w=300&h=220&fit=crop" alt="Bluetooth колонка">
+                    <div class="card-info">
+                        <p class="card-name">JBL Flip 5</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(25)</span></div>
+                        <div class="prices"><span class="old">2000 грн</span><span class="new">980 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('JBL Flip 5',980,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- T6 -->
+                <div class="card" data-name="Техніка" data-price="1200" data-cat="Техніка">
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=300&h=220&fit=crop" alt="Смарт годинник">
+                    <div class="card-info">
+                        <p class="card-name">Apple Watch SE</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(47)</span></div>
+                        <div class="prices"><span class="old">2800 грн</span><span class="new">1200 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Apple Watch SE',1200,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============ АКСЕСУАРИ ============ -->
+        <section>
+            <div class="section-header">
+                <h2><i class="fa-solid fa-glasses" style="color:#9b59b6;"></i> Аксесуари</h2>
+                <span class="section-badge" style="background:#f3e8ff; color:#7c3aed;"><i class="fa-solid fa-gem"></i> Стиль</span>
+            </div>
+            <div class="cards">
+
+                <!-- A1 -->
+                <div class="card" data-name="Аксесуари" data-price="240" data-cat="Аксесуари">
+                    <div class="card-badge sale">-40%</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&h=220&fit=crop" alt="Сонцезахисні окуляри">
+                    <div class="card-info">
+                        <p class="card-name">Окуляри Ray-Ban</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(16)</span></div>
+                        <div class="prices"><span class="old">400 грн</span><span class="new">240 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Окуляри Ray-Ban',240,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- A2 -->
+                <div class="card" data-name="Аксесуари" data-price="190" data-cat="Аксесуари">
+                    <div class="card-badge new-badge">Нове</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=300&h=220&fit=crop" alt="Ремінь шкіряний">
+                    <div class="card-info">
+                        <p class="card-name">Ремінь шкіряний</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(8)</span></div>
+                        <div class="prices"><span class="old">350 грн</span><span class="new">190 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Ремінь шкіряний',190,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- A3 -->
+                <div class="card" data-name="Сумка" data-price="320" data-cat="Сумка">
+                    <div class="card-badge sale">-36%</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=220&fit=crop" alt="Рюкзак міський">
+                    <div class="card-info">
+                        <p class="card-name">Рюкзак Herschel</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><span>(22)</span></div>
+                        <div class="prices"><span class="old">500 грн</span><span class="new">320 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Рюкзак Herschel',320,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- A4 -->
+                <div class="card" data-name="Аксесуари" data-price="160" data-cat="Аксесуари">
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1529336953128-a85760f58cb5?w=300&h=220&fit=crop" alt="Шапка вовняна">
+                    <div class="card-info">
+                        <p class="card-name">Шапка вовняна</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(6)</span></div>
+                        <div class="prices"><span class="old">280 грн</span><span class="new">160 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Шапка вовняна',160,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- A5 -->
+                <div class="card" data-name="Кросівки" data-price="430" data-cat="Кросівки">
+                    <div class="card-badge hot"><i class="fa-solid fa-fire"></i> Хіт</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300&h=220&fit=crop" alt="Конверси">
+                    <div class="card-info">
+                        <p class="card-name">Converse All Star</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(55)</span></div>
+                        <div class="prices"><span class="old">900 грн</span><span class="new">430 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Converse All Star',430,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+                <!-- A6 -->
+                <div class="card" data-name="Аксесуари" data-price="280" data-cat="Аксесуари">
+                    <div class="card-badge sale">-33%</div>
+                    <button class="like-btn" onclick="toggleLike(this,event)"><i class="fa-regular fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=220&fit=crop" alt="Годинник Casio">
+                    <div class="card-info">
+                        <p class="card-name">Годинник Casio</p>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(19)</span></div>
+                        <div class="prices"><span class="old">420 грн</span><span class="new">280 грн</span></div>
+                        <button class="btn-add" onclick="addToCart('Годинник Casio',280,event)"><i class="fa-solid fa-cart-plus"></i> В кошик</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section id="categories-section">
+            <h2>Категорії</h2>
+            <div class="categories">
+                <div onclick="filterByCategory('Куртка')"><i class="fa-solid fa-vest"></i> Куртки</div>
+                <div onclick="filterByCategory('Футболка')"><i class="fa-solid fa-shirt"></i> Футболки</div>
+                <div onclick="filterByCategory('Джинси')"><i class="fa-solid fa-jeans"></i> Джинси</div>
+                <div onclick="filterByCategory('Светр')"><i class="fa-solid fa-mitten"></i> Светри</div>
+                <div onclick="filterByCategory('Сумка')"><i class="fa-solid fa-bag-shopping"></i> Сумки</div>
+                <div onclick="filterByCategory('Кросівки')"><i class="fa-solid fa-shoe-prints"></i> Взуття</div>
+                <div onclick="filterByCategory('Плаття')"><i class="fa-solid fa-person-dress"></i> Плаття</div>
+                <div onclick="filterByCategory('Техніка')"><i class="fa-solid fa-mobile-screen-button"></i> Техніка</div>
+                <div onclick="filterByCategory('Аксесуари')"><i class="fa-solid fa-glasses"></i> Аксесуари</div>
+                <div onclick="filterByCategory('all')"><i class="fa-solid fa-grip"></i> Все</div>
+            </div>
+        </section>
+
+        <!-- Wishlist section -->
+        <section id="wishlist-section" style="display:none;">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-heart" style="color:#e74c3c;"></i> Вподобані</h2>
+                <button onclick="closeWishlist()" class="link-btn">Закрити</button>
+            </div>
+            <div id="wishlist-cards" class="cards"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="code.js"></script>
+</body>
+</html>
